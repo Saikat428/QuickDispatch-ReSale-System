@@ -1,73 +1,96 @@
-# Welcome to your Lovable project
+# QuickDispatch & ReSale System (QDR)
 
-## Project info
+**A product concept and interactive prototype that turns last-minute food-delivery cancellations into discounted "QuickDeals", recovering revenue for restaurants and keeping food out of the bin.**
 
-**URL**: https://lovable.dev/projects/00aa39a9-4d0a-4553-8588-14ffbb68c9be
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-build-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
+![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-components-000000)
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## The problem
 
-**Use Lovable**
+When a customer cancels a food order at the last minute, the meal is usually already cooked. The restaurant loses the revenue, the rider loses the trip, and the food is often thrown away.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/00aa39a9-4d0a-4553-8588-14ffbb68c9be) and start prompting.
+## The solution
 
-Changes made via Lovable will be committed automatically to this repo.
+**QDR** catches a cancellation the moment it happens and resells the meal nearby within minutes:
 
-**Use your preferred IDE**
+| Step | What happens |
+|---|---|
+| **1. Cancellation detected** | A last-minute cancellation is flagged instantly |
+| **2. QuickDeal created** | The meal is listed at about **30% off** for nearby customers, with a countdown timer |
+| **3. Revenue recovered** | A rider is re-assigned and the meal is delivered to the new buyer |
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Who it serves
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+| User | Screen | What they can do |
+|---|---|---|
+| **Customer** | `/quickdeals` | Browse and search time-limited discounted meals, see savings and claim a deal |
+| **Restaurant** | `/restaurant` | Track revenue recovered, recovery rate, average recovery time, recent cancellations and zero-waste days |
+| **Rider** | `/rider` | Manage active deliveries and QuickDeal re-assignments, and see earnings and average delivery time |
+| **Platform admin** | `/` | Platform overview: revenue recovered, meals saved, active deals and recovery rate |
 
-Follow these steps:
+## Product thinking
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+This project is a business-analysis exercise as much as a build:
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+- **Three-sided value:** restaurants recover revenue, customers get a discount, riders earn from trips that would have been lost.
+- **Sustainability:** food waste and "meals saved" are tracked as headline metrics.
+- **Success metrics:** revenue recovered, recovery rate, time to recovery and meals saved appear on the dashboards.
+- **Rapid prototyping:** built with AI-assisted development in [Lovable](https://lovable.dev) to validate the user flows and screens before any backend investment.
 
-# Step 3: Install the necessary dependencies.
-npm i
+> The prototype uses sample data to show the flows. There is no live backend or payment integration.
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+## Tech stack
+
+React 18 · TypeScript · Vite · Tailwind CSS · shadcn/ui (Radix UI) · React Router · TanStack Query · Recharts · Lucide icons
+
+## Getting started
+
+```bash
+git clone https://github.com/Saikat428/QuickDispatch-ReSale-System.git
+cd QuickDispatch-ReSale-System
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Then open the local URL that Vite prints, `http://localhost:8080`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| Script | Purpose |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Production build |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
 
-**Use GitHub Codespaces**
+## Project structure
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```
+src/
+├── pages/
+│   ├── Index.tsx                # Platform overview and entry points
+│   ├── QuickDeals.tsx           # Customer deal marketplace
+│   ├── RestaurantDashboard.tsx  # Restaurant recovery analytics
+│   └── RiderDashboard.tsx       # Rider deliveries and re-assignments
+├── components/
+│   ├── Navigation.tsx           # Role-aware navigation
+│   ├── QuickDealCard.tsx        # Deal card with discount and countdown
+│   └── ui/                      # shadcn/ui component library
+└── App.tsx                      # Routes
+```
 
-## What technologies are used for this project?
+## Roadmap ideas
 
-This project is built with:
+- Real-time cancellation events from a delivery platform API
+- Location-based matching of deals to nearby customers and riders
+- Dynamic discounting based on time left and distance
+- Payments, notifications and order tracking
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Author
 
-## How can I deploy this project?
+**Saikat Sarkar** · Business Analyst
 
-Simply open [Lovable](https://lovable.dev/projects/00aa39a9-4d0a-4553-8588-14ffbb68c9be) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+[Portfolio](https://saikat428.github.io) · [LinkedIn](https://www.linkedin.com/in/saikat28/) · [GitHub](https://github.com/Saikat428)
